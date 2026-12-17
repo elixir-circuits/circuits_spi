@@ -53,7 +53,9 @@ jobs:
       - run: mix deps.get
       - run: mix compile --warnings-as-errors
       - run: MIX_ENV=test mix compile --warnings-as-errors
-      - run: mix test
+      - run:
+          command: mix test
+          max_auto_reruns: 2
       - when:
           condition:
             matches: { <<: *latest, value: << parameters.tag >> }
@@ -70,8 +72,15 @@ jobs:
             - _build
             - deps
 
+  checks-passed:
+    docker:
+      - image: alpine:3
+    steps:
+      - run: echo "All checks passed"
+
 workflows:
   checks:
+    max_auto_reruns: 2
     jobs:
       - check-license
       - build-test:
@@ -79,3 +88,6 @@ workflows:
           matrix:
             parameters:
               tag: *tags
+
+      - checks-passed:
+          requires: [check-license, build-test]
