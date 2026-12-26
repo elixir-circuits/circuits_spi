@@ -123,7 +123,7 @@ void hal_spi_close(int fd)
 }
 
 static void init_transfer(struct spi_ioc_transfer *tfer,
-                  const struct SpiConfig *config)
+                          const struct SpiConfig *config)
 {
     memset(tfer, 0, sizeof(*tfer));
     tfer->speed_hz = config->speed_hz;

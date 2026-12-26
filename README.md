@@ -11,18 +11,20 @@
 [![CircleCI](https://dl.circleci.com/status-badge/img/gh/elixir-circuits/circuits_spi/tree/main.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/gh/elixir-circuits/circuits_spi/tree/main)
 [![REUSE status](https://api.reuse.software/badge/github.com/elixir-circuits/circuits_spi)](https://api.reuse.software/info/github.com/elixir-circuits/circuits_spi)
 
-`Circuits.SPI` lets you communicate with hardware devices using the SPI protocol.
+`Circuits.SPI` lets you communicate with hardware devices using the SPI
+protocol.
 
-*This is Circuits.SPI v2. Circuits.SPI v1.x is still maintained in the [maint-v1.x branch](https://github.com/elixir-circuits/circuits_spi/tree/maint-v1.x).*
+*This is Circuits.SPI v2. Circuits.SPI v1.x is still maintained in the
+[maint-v1.x
+branch](https://github.com/elixir-circuits/circuits_spi/tree/maint-v1.x).*
 
 `Circuits.SPI` v2.0 is an almost backward-compatible update to `Circuits.SPI`
 v1.x. Here's what's new:
 
-* Neither Linux nor Nerves is required anymore. In fact, the NIF supporting them
+- Neither Linux nor Nerves is required anymore. In fact, the NIF supporting them
   won't be compiled if you don't want it.
-* Develop using simulated SPI devices with
-  [CircuitsSim](https://github.com/elixir-circuits/circuits_sim)
-* Use USB-to-SPI adapters for development on your laptop (coming soon)
+- Develop using simulated SPI devices with [CircuitsSim](https://github.com/elixir-circuits/circuits_sim)
+- Use USB-to-SPI adapters for development on your laptop (coming soon)
 
 If you've used `Circuits.SPI` v1.x, nearly all of your code will be the same. If
 you're a library author, we'd appreciate it if you could try this out and update
@@ -50,9 +52,9 @@ Interface](https://en.wikipedia.org/wiki/Serial_Peripheral_Interface_Bus) (SPI)
 bus is a common multi-wire bus used to connect components on a circuit board. A
 clock line drives the timing of sending bits between components. Bits on the
 Controller Out Peripheral In, `COPI`, line go from the controller (usually the
-processor running this library) to the peripheral, and bits on the Controller
-In Peripheral Out, `CIPO`, line go the other direction. If you see references
-to `MOSI` or `MISO`, those are the former terms for `COPI` and `CIPO`.
+processor running this library) to the peripheral, and bits on the Controller In
+Peripheral Out, `CIPO`, line go the other direction. If you see references to
+`MOSI` or `MISO`, those are the former terms for `COPI` and `CIPO`.
 
 Bits transfer on the SPI bus in both directions simultaneously on each
 transaction. However, most of the time, programs and devices only care about
@@ -60,16 +62,16 @@ bits traveling in one direction at a time. For example, when the program makes a
 request, the bits sent to the device are important, but the ones received get
 ignored. Then, when the device sends the response, the program only pays
 attention to the received bits. Anything it sends will be ignored by the device,
-and programs frequently just send zeros. This will become clearer in the
-example below.
+and programs frequently just send zeros. This will become clearer in the example
+below.
 
 The final important concept with SPI is the Chip Select, `CS`, line. This is a
 common but optional wire to the device that's used by the program to tell the
 device that it's talking to it. This is useful when multiple SPI devices are
 connected to the same wires. Each device has a `CS` wire going to it and the
-controller asserts the line for the device it wants to communicate with.
-Chip select is typically active-low: the controller drives it low to select
-the device and high to deselect it. Check the device's data sheet for its
+controller asserts the line for the device it wants to communicate with. Chip
+select is typically active-low: the controller drives it low to select the
+device and high to deselect it. Check the device's data sheet for its
 requirements. While the `CS` wire can be any GPIO, most processors can
 automatically toggle it when making SPI transactions.
 
@@ -85,8 +87,8 @@ deasserted between these transfers, and there may be a short pause. If your
 device requires chip select to stay asserted throughout a command, keep that
 command within the single-transfer limit.
 
-The following shows an example analog-to-digital converter (ADC) that reads
-from either a temperature sensor on CH0 (channel 0) or a potentiometer on CH1
+The following shows an example analog-to-digital converter (ADC) that reads from
+either a temperature sensor on CH0 (channel 0) or a potentiometer on CH1
 (channel 1). It converts the analog measurements to digital values and sends the
 digital measurements to SPI pins on the main processor running Linux (e.g.
 Raspberry Pi). Many processors, like the one on the Raspberry Pi, can't read
@@ -103,11 +105,11 @@ to the ADC, along with how the data (in the form of bits) will be returned.
 See Figure 6-1 in the data sheet for the communication protocol. Sending a
 `0x68` first reads the temperature, and sending a `0x78` reads the
 potentiometer. Since the data sheet shows bits, `0x68` corresponds to
-`01101000b`. The leftmost bit is a leading zero, which the ADC ignores.
-The second bit is the "Start" bit, the third bit is SGL/DIFF, the fourth bit
-is ODD/SIGN, and the fifth bit is MSBF. From Table 5-1, if SGL/DIFF==1,
-ODD/SIGN==0, and MSBF==1, then that specifies channel 0, which is connected
-to the temperature sensor.
+`01101000b`. The leftmost bit is a leading zero, which the ADC ignores. The
+second bit is the "Start" bit, the third bit is SGL/DIFF, the fourth bit is
+ODD/SIGN, and the fifth bit is MSBF. From Table 5-1, if SGL/DIFF==1,
+ODD/SIGN==0, and MSBF==1, then that specifies channel 0, which is connected to
+the temperature sensor.
 
 ```elixir
 # Make sure that you've enabled or loaded the SPI driver or this will
@@ -133,8 +135,9 @@ iex> Circuits.SPI.close(spi)
 ```
 
 As shown above, you'll find out that Elixir's binary pattern matching is
-extremely convenient when working with hardware. More information can be
-found in the [Kernel.SpecialForms documentation](https://elixir.hexdocs.pm/Kernel.SpecialForms.html#%3C%3C%3E%3E/1)
+extremely convenient when working with hardware. More information can be found
+in the [Kernel.SpecialForms
+documentation](https://elixir.hexdocs.pm/Kernel.SpecialForms.html#%3C%3C%3E%3E/1)
 and by running `h <<>>` at the IEx prompt.
 
 ## FAQ
@@ -144,8 +147,8 @@ and by running `h <<>>` at the IEx prompt.
 SPI always sends a bit for every bit it receives. That means that to receive a
 byte, you have to send a byte. Luckily, devices are designed with this in mind
 and discard or ignore bytes in these situations. For example, if you have a
-sensor and need to read 9 bytes of data, send 9 zeros to read it. The zeros
-will be ignored and you'll get the data.
+sensor and need to read 9 bytes of data, send 9 zeros to read it. The zeros will
+be ignored and you'll get the data.
 
 ### How do I debug?
 
@@ -167,8 +170,8 @@ kernel and that the device tree configures it.
 
 ### How do I set the speed of the SPI bus?
 
-SPI bus options like frequency (`:speed_hz`) and bits per word (`:bits_per_word`)
-are set as optional parameters to
+SPI bus options like frequency (`:speed_hz`) and bits per word
+(`:bits_per_word`) are set as optional parameters to
 [`Circuits.SPI.open/2`](https://circuits-spi.hexdocs.pm/Circuits.SPI.html#open/2).
 
 For example, the following configures the SPI bus to run at 122,000 Hz:
@@ -212,8 +215,8 @@ config :circuits_spi, default_backend: Circuits.SPI.SPIDev
 
 You can also supply a `{backend_module, default_options}` tuple. When you call
 `bus_names/0`, these defaults are passed to the backend's `bus_names/1`
-callback. They are also merged with the options passed to `open/2`, with
-options passed to `open/2` taking precedence:
+callback. They are also merged with the options passed to `open/2`, with options
+passed to `open/2` taking precedence:
 
 ```elixir
 config :circuits_spi,
@@ -265,10 +268,10 @@ iex> Circuits.SPI.close(spi)
 :ok
 ```
 
-The TM1620 is write-only, so its simulated response contains zeros. It does
-not simulate the ADC in the earlier example. See the
-[CircuitsSim documentation](https://circuits-sim.hexdocs.pm/) for supported
-devices and their configuration options.
+The TM1620 is write-only, so its simulated response contains zeros. It does not
+simulate the ADC in the earlier example. See the [CircuitsSim
+documentation](https://circuits-sim.hexdocs.pm/) for supported devices and their
+configuration options.
 
 We hope to have support for USB adapters that have SPI interfaces in the future.
 
@@ -279,6 +282,7 @@ This project follows the [REUSE recommendations](https://reuse.software).
 All original source code in this project is licensed under Apache-2.0.
 Exceptions to Apache-2.0 licensing are:
 
-* Configuration and data files are licensed under CC0-1.0
-* Documentation files are licensed under CC-BY-4.0
-* Erlang Embedded board images are licensed under the Solderpad Hardware License v0.51
+- Configuration and data files are licensed under CC0-1.0
+- Documentation files are licensed under CC-BY-4.0
+- Erlang Embedded board images are licensed under the Solderpad Hardware License
+  v0.51
