@@ -191,10 +191,9 @@ include Python and C forums, it's possible that someone else has run into your
 problem too. SPI libraries in other languages should be similar to
 `Circuits.SPI`, so hopefully you'll find the answer.
 
-If that fails, try posting a question to the [Elixir
-Forum](https://elixirforum.com/). Tag the question with `Nerves` and it will
-have a good chance of getting to the right people. Feel free to do this even if
-you're not using Nerves.
+For help specifically with `Circuits.SPI`, you may also find help on the
+[Nerves Discord](https://nerv.es/discord). Many
+[Nerves](http://nerves-project.org) users also use `Circuits.SPI`.
 
 ### Can I develop code that uses Circuits.SPI on my laptop?
 
